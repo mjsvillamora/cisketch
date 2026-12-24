@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cisketch</title>
+<meta name="claude:search" content="A personal portfolio website for a pencil portrait artist. It shows a gallery of graphite and coloured pencil drawings, short process clips of sketching at the desk, a cinematic reel, and buttons linking to the artist's social media accounts. Dark graphite look with large italic serif lettering, like a link-in-bio page combined with an art portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151617;--ink:#efede8;--mute:#a9a7a2;--paper:#ecebe7;--pink:#1b1b1b;--acc:#5b8cff;--line:#2a2b2d}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,52px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(21,22,23,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font:italic 600 26px "Cormorant Garamond",Georgia,serif;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34ch;margin:22px 0 28px}
+.hero .quote{font:italic 500 clamp(24px,2.6vw,32px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-top:28px}
+.frame{border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a,.links span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a3b3e;text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{border-color:var(--acc);background:var(--acc);color:#fff;outline:none}
+.links a.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.links span{color:#77767a;border-style:dashed}
+.paper{background:var(--paper);color:#1b1b1b}
+.paper .sub{color:#5d5c58}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.grid figure{margin:0}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.grid figcaption{margin-top:12px;font-weight:600;font-size:15px}
+.grid figcaption small{display:block;font-weight:400;color:#5d5c58;font-size:14px}
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.proc .frame{aspect-ratio:9/16}
+.proc h3{margin:16px 0 4px;font-size:17px}
+.proc p{margin:0;color:var(--mute);font-size:15px}
+.proc .n{color:var(--acc);font-weight:600}
+.reel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.reel .frame{aspect-ratio:9/16;max-width:380px;width:100%;justify-self:center}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:32px}
+.big a,.big div{display:flex;justify-content:space-between;align-items:center;min-height:72px;padding:0 24px;border-radius:14px;background:#fff;color:#1b1b1b;text-decoration:none;font-weight:600;font-size:18px;border:1px solid #d9d7d2}
+.big a small,.big div small{font-weight:400;color:#6a6964;font-size:14px}
+.big a:hover,.big a:focus-visible{background:var(--acc);color:#fff;border-color:var(--acc);outline:none}
+.big a:hover small,.big a:focus-visible small{color:#e8eeff}
+.big div{opacity:.55;border-style:dashed;background:transparent}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-height:86vh;border-radius:12px}
+dialog button{position:fixed;top:16px;right:16px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#fff;font-size:20px;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:860px){.hero,.reel{grid-template-columns:minmax(0,1fr)}.hero .frame{max-width:440px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.proc{grid-template-columns:minmax(0,1fr)}.proc .frame{max-width:300px}nav .wrap{gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Cisketch</b><a href="#work">Work</a><a href="#process">Process</a><a href="#reel">Reel</a><a href="#follow">Follow</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Cisketch</h1>
+    <p class="lead">Pencil portraits, drawn by hand in a sketchbook. Graphite, shading and a little colour, filmed at the desk from the first line to the last stroke.</p>
+    <div class="links" id="heroLinks"></div>
+    <p class="quote">it was never just a hobby.</p>
+  </div>
+  <div class="frame"><video src="desk.mp4" poster="691b.jpg" autoplay muted loop playsinline aria-label="Drawing a portrait at the desk under a lamp"></video></div>
+</div></header>
+
+<section id="work" class="band paper"><div class="wrap">
+  <div class="head"><div><h2>Work</h2><p class="sub">Selected drawings from the sketchbook. Tap one to see it larger.</p></div></div>
+  <div class="grid" id="gallery"></div>
+</div></section>
+
+<section id="process" class="band"><div class="wrap">
+  <div class="head"><div><h2>Process</h2><p class="sub">Every piece starts on a blank page. Here is how a portrait comes together.</p></div></div>
+  <div class="proc" id="proc"></div>
+</div></section>
+
+<section id="reel" class="band paper"><div class="wrap reel">
+  <div class="frame"><video src="reel.mp4" poster="reelposter.jpg" controls muted playsinline preload="metadata" aria-label="Cinematic drawing reel"></video></div>
+  <div>
+    <h2>it was never just a hobby.</h2>
+    <p class="sub">The latest cinematic reel: sketchbook, line work and shading in one slow, quiet cut. Full videos with music live on TikTok and the other accounts below.</p>
+  </div>
+</div></section>
+
+<section id="follow" class="band"><div class="wrap">
+  <h2>Follow the drawings</h2>
+  <p class="sub">New sketches and process videos go up on every platform.</p>
+  <div class="big" id="bigLinks"></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>© 2026 Cisketch. All drawings by Cisketch.</span><a href="#top" onclick="scrollTo(0,0);return false">Back to top</a></div></footer>
+
+<dialog id="zoom"><button id="close" aria-label="Close">×</button><img id="zoomImg" alt=""></dialog>
+
+<script>
+{
+/* Edit handles here: put the full profile link in url. Leave url empty to show "coming soon". */
+const platforms=[
+  {name:'TikTok',url:'https://www.tiktok.com/@ciscodoessketch'},
+  {name:'Instagram',url:'https://www.instagram.com/cisketch_/'},
+  {name:'YouTube',url:'https://www.youtube.com/@Cisketch'},
+  {name:'Facebook',url:'https://www.facebook.com/profile.php?id=61592083921336'},
+  {name:'Pinterest',url:'https://pin.it/54TTAafku'}
+];
+const works=[
+  {src:'bafe.jpg',t:'Portrait in graphite',d:'Pencil on sketchbook paper'},
+  {src:'6a1f.jpg',t:'Profile, shading pass',d:'Graphite, soft blending'},
+  {src:'9eef.jpg',t:'Blonde, in colour',d:'Coloured pencil'},
+  {src:'194e.jpg',t:'First lines',d:'Construction sketch'}
+];
+const steps=[
+  {v:'desk.mp4',p:'691b.jpg',h:'Set up the page',d:'Lamp on, reference up, a clean sheet in the sketchbook.'},
+  {v:'shade.mp4',p:'6a1f.jpg',h:'Build the shading',d:'Light line work first, then layers of graphite for depth.'},
+  {v:'color.mp4',p:'9eef.jpg',h:'Add colour',d:'Coloured pencil on top when a piece wants it.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const live=platforms.filter(p=>p.url);
+document.getElementById('heroLinks').innerHTML=live.length
+  ? live.map((p,i)=>`<a class="${i?'':'main'}" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('')
+  : platforms.slice(0,4).map(p=>`<span>${esc(p.name)}</span>`).join('');
+document.getElementById('bigLinks').innerHTML=platforms.map(p=>p.url
+  ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} <small>Open ↗</small></a>`
+  : `<div>${esc(p.name)} <small>Link coming soon</small></div>`).join('');
+document.getElementById('gallery').innerHTML=works.map((w,i)=>`<figure><img src="${w.src}" alt="${esc(w.t)}" data-i="${i}" loading="lazy"><figcaption>${esc(w.t)}<small>${esc(w.d)}</small></figcaption></figure>`).join('');
+document.getElementById('proc').innerHTML=steps.map((s,i)=>`<div><div class="frame"><video src="${s.v}" poster="${s.p}" autoplay muted loop playsinline aria-label="${esc(s.h)}"></video></div><h3><span class="n">Step ${i+1}</span> · ${esc(s.h)}</h3><p>${esc(s.d)}</p></div>`).join('');
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zoomImg');
+document.getElementById('gallery').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;zi.src=im.src;zi.alt=im.alt;try{dlg.showModal()}catch(_){}});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+}
+</script>
+</body>
+</html>
